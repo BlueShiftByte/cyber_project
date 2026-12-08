@@ -1,0 +1,15 @@
+<h2>Login to the site</h2>
+<form action="" method="post">
+    <div>
+        <label>Username:</label>
+        <input type="text" name="username_input" id="username_input" required></input>
+    </div>
+    <div>
+        <label>Password</label>
+        <input type="password" name="password_input" id="password_input" required></input>
+    </div>
+    <div>
+        <input type="submit" name="login_submit" id="login_submit" value="Login"></input>
+    </div>
+    <a href="{% url 'signup' %}">No account? Create an account here</a>
+</form>
