@@ -1,0 +1,13 @@
+<h2>Main</h2> 
+
+{% if user.is_authenticated %}
+Username: {{user.username}}
+About: {{user.account.user_description}}
+<form action="account/logout/" method="post">
+    {% csrf_token %}
+    <input type="submit" value="Logout"></input>
+</form> 
+{% else %}
+Not logged in
+<a href="/account/login/">Login</a>
+{% endif %}

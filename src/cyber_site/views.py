@@ -3,7 +3,7 @@ from django.shortcuts import render
 from django.http import HttpResponse
 
 def index(request):
-    return HttpResponse("MAIN");
+    return render(request, "cyber_site/main.html");
 
 def test_page(request):
     return render(request, "cyber_site/test.html");
