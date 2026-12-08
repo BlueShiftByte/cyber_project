@@ -69,6 +69,8 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'cyber_project.wsgi.application'
 
+LOGIN_URL = '/login/'
+LOGIN_REDIRECT_URL = '/'
 
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
