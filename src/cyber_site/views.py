@@ -37,7 +37,7 @@ def profile_view(request, account_name):
         # END FIX
         # Also comment out the flaw for the full fix
 
-        account_to_view = Account.objects.get(id=user[0].id)
+        account_to_view = Account.objects.get(user_id=user[0].id)
         account_posts = Post.objects.filter(poster=account_to_view)
         liked_posts = account_to_view.liked_posts.all()
     except:

@@ -23,10 +23,10 @@ def create_account_view(request):
             if (pw1 == pw2):
                 user = User.objects.create_user(username=un, password=pw1)
                 user_account = Account.objects.create(user=user, description="Hello world!", created_time=datetime.now(timezone.utc))
-                u = authenticate(request, username=un, password=pw1)
+                user = authenticate(request, username=un, password=pw1)
                 #FLAW 5 FIX
                 #logger.info("A new user %s has been created", un)
-                if u is not None:
+                if user is not None and user_account is not None:
                     login(request, u)
                 return redirect("/")
         else:

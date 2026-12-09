@@ -76,6 +76,29 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+# FLAW 2 Cryptographic Failures
+# Hashing is done in a custom hasher that only hashes the password into a base64 string
+# Can be easily decoded, since it is merely base64 encoding and not a proper secure hashing algorithm
+PASSWORD_HASHERS = [
+    "cyber_project.hashers.SuperAmazingHasher",
+    "django.contrib.auth.hashers.PBKDF2PasswordHasher",
+    #"django.contrib.auth.hashers.PBKDF2SHA1PasswordHasher",
+    #"django.contrib.auth.hashers.Argon2PasswordHasher",
+    #"django.contrib.auth.hashers.BCryptSHA256PasswordHasher",
+    #"django.contrib.auth.hashers.ScryptPasswordHasher",
+]
+
+# FLAW 2 FIX
+# Commenting out the previous list of hashers
+# and uncommenting this one makes django use the default secure hashers
+#PASSWORD_HASHERS = [
+    #"django.contrib.auth.hashers.PBKDF2PasswordHasher",
+    #"django.contrib.auth.hashers.PBKDF2SHA1PasswordHasher",
+    #"django.contrib.auth.hashers.Argon2PasswordHasher",
+    #"django.contrib.auth.hashers.BCryptSHA256PasswordHasher",
+    #"django.contrib.auth.hashers.ScryptPasswordHasher",
+#]
+
 ROOT_URLCONF = 'cyber_project.urls'
 
 TEMPLATES = [
