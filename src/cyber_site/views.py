@@ -2,9 +2,9 @@ from datetime import datetime, timezone
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 from django.http import Http404
-from cyber_site.models import Post
+from cyber_site.models import Account, Post
 from django.contrib.auth.models import User
-
+from django.db import connection
 
 def index(request):
     posts = Post.objects.all()
@@ -18,12 +18,24 @@ def profile_view(request, account_name):
     account_posts = []
     liked_posts = []
     try:
-        user = User.objects.get(username=account_name)
-        account_to_view = user.account
+        
+        # FLAW 3: Injection (A user can perform an SQL injection when querying a user's profile)
+        # For example going to /user/498320djeus09fjds0%' UNION SELECT id, password FROM auth_user WHERE is_superuser=1;-- 
+        # prints the hashed password of an admin user in the console if one exists
+        user = User.objects.raw(f"SELECT id, username FROM auth_user WHERE username='{account_name}'")
+        for v in user:
+            print(v)
+        # END FLAW
+        # FIX 
+        # user = User.objects.get(username=account_name)
+        # END FIX
+        # Also comment out the flaw for the full fix
+
+        account_to_view = Account.objects.get(id=user[0].id)
         account_posts = Post.objects.filter(poster=account_to_view)
         liked_posts = account_to_view.liked_posts.all()
     except Exception as e:
-        pass
+        print(e)
     if account_to_view is None:
         raise Http404
     return render(request, "cyber_site/profile_view.html", context={ "account" : account_to_view, "posts": account_posts, "liked_posts" : liked_posts});
