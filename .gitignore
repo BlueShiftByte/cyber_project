@@ -11,3 +11,6 @@ wheels/
 
 # Local directory for misc testing
 .local/
+
+# SQLite Database
+.sqlite3
