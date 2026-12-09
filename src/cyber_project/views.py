@@ -4,7 +4,6 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth import authenticate, login, logout
 from django.shortcuts import redirect, render
 from django.contrib.auth.models import User
-
 from cyber_site.models import Account
 
 def create_account_view(request):
@@ -18,7 +17,6 @@ def create_account_view(request):
             if (pw1 == pw2):
                 user = User.objects.create_user(username=un, password=pw1)
                 user_account = Account.objects.create(user=user, description="Hello world!", created_time=datetime.now(timezone.utc))
-                print(f"User {un} successfully created")
                 u = authenticate(request, username=un, password=pw1)
                 if u is not None:
                     login(request, u)
@@ -29,7 +27,6 @@ def login_view(request):
     if request.method == "POST":
         un = request.POST.get("username_input")
         pw = request.POST.get("password_input")
-        print(un, pw)
         u = authenticate(request, username=un, password=pw)
         if u is not None:
             login(request, u)
@@ -44,7 +41,6 @@ def account_settings_view(request):
         if about_edit is not None and u is not None:
             if str(about_edit).strip() is not string.whitespace:
                 account = u.account
-                print(f"Edit {u.username}'s about me to {about_edit}")
                 account.description = about_edit
                 account.save()
     return render(request, template_name="cyber_site/account_settings.html")

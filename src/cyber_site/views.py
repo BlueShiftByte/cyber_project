@@ -35,7 +35,7 @@ def profile_view(request, account_name):
         account_posts = Post.objects.filter(poster=account_to_view)
         liked_posts = account_to_view.liked_posts.all()
     except Exception as e:
-        print(e)
+        pass
     if account_to_view is None:
         raise Http404
     return render(request, "cyber_site/profile_view.html", context={ "account" : account_to_view, "posts": account_posts, "liked_posts" : liked_posts});
@@ -47,12 +47,11 @@ def create_post(request):
         content = request.POST.get("post_content")
         try:
             post = Post.objects.create(title=title, content=content, poster=request.user.account, created_time=datetime.now(timezone.utc))
-            print(f"Created post '{title}'")
             post.liked_by.add(request.user.account)
             post.save()
             return redirect(f"/post/{post.id}")
         except Exception as e:
-            print(e)
+            pass
     return render(request, "cyber_site/create_post.html");
 
 def post_view(request, post_id):
@@ -129,7 +128,6 @@ def post_like_view(request, post_id):
     if request.method == "POST":
         if not post_to_like.liked_by.contains(request.user.account):
             post_to_like.liked_by.add(request.user.account)
-            print("LIKE")
     return redirect(f"/post/{post_id}")
 
 @login_required
@@ -144,5 +142,4 @@ def post_unlike_view(request, post_id):
     if request.method == "POST":
         if post_to_like.liked_by.contains(request.user.account):
             post_to_like.liked_by.remove(request.user.account)
-            print("REMOVE LIKE")
     return redirect(f"/post/{post_id}")
