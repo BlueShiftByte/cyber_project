@@ -1,19 +1,5 @@
-<h2>Main</h2>
-
-{% if user.is_authenticated %}
-<div>Username: {{user.username}}</div>
-<div>About: {{user.account.description}}</div>
-<div>
-    <form action="account/logout/" method="post">
-        {% csrf_token %}
-        <input type="submit" value="Logout"></input>
-    </form>
-</div>
-<div><a href="/post/create/">Create a post</a></div>
-{% else %}
-<div>Not logged in</div>
-<div><a href="/account/login/">Login</a> <a href="/account/create/">Or create an account</a></div>
-{% endif %}
+{% extends "cyber_site/base_template.html" %}
+{% block content %}
 
 <div>
     <h3>Posts:</h3>
@@ -25,3 +11,5 @@
         {% endfor %}
     </ul>
 </div>
+
+{% endblock %}

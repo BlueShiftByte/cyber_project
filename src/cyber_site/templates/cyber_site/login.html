@@ -1,8 +1,14 @@
+{% extends "cyber_site/base_template.html" %}
+{% block user_info %}
+{% endblock %}
+{% block content %}
 <h2>Login to the site</h2>
 <form action="" method="post">
     {% csrf_token %}
     {{ form.as_p }}
     <div>
         <input type="submit" name="login_submit" id="login_submit" value="Login"></input>
+        <a href="/">Cancel</a>
     </div>
 </form>
+{% endblock %}

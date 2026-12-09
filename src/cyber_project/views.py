@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+import string
 
 from django.contrib.auth import authenticate, login
 from django.shortcuts import redirect, render
@@ -24,3 +25,15 @@ def create_account_view(request):
                 print(f"User {un1} successfully created")
                 return redirect("/")
     return render(request, template_name="cyber_site/signup.html")
+
+def account_settings_view(request):
+    if request.method == 'POST':
+        u = User.objects.get(id=request.user.id)
+        about_edit = request.POST.get("about_me_input")
+        if about_edit is not None and u is not None:
+            if str(about_edit).strip() is not string.whitespace:
+                account = u.account
+                print(f"Edit {u.username}'s about me to {about_edit}")
+                account.description = about_edit
+                account.save()
+    return render(request, template_name="cyber_site/account_settings.html")

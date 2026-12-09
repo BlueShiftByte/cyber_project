@@ -1,0 +1,22 @@
+{% extends "cyber_site/base_template.html" %}
+{% block content %}
+{% if user.is_authenticated and user.id == account.user.id%}
+<a href="{% url 'account_settings' %}">Edit account settings</a>
+{% endif %}
+<table>
+    <tbody>
+        <tr>
+            <td>Username:</td>
+            <td>{{account.user.username}}</td>
+        </tr>
+        <tr>
+            <td>Account created:</td>
+            <td>{{account.created_time}}</td>
+        </tr>
+        <tr>
+            <td>About:</td>
+            <td><p>{{account.description}}</p></td>
+        </tr>
+    </tbody>
+</table>
+{%endblock%}

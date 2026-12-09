@@ -25,4 +25,5 @@ urlpatterns = [
     path('account/login/', LoginView.as_view(template_name='cyber_site/login.html')),
 	path('account/logout/', LogoutView.as_view(next_page='/')),
     path('account/create/', views.create_account_view, name="create_account"),
+    path('account/settings/', views.account_settings_view, name="account_settings"),
 ]

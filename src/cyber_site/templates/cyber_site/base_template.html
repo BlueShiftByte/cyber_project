@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+
+<head>
+    <title>{% block title %}CYBER SITE {% endblock %}</title>
+</head>
+
+<body>
+    <div>
+        <nav>
+            <table>
+                <tbody>
+                    <tr>
+                        {% block header_link %}
+                        <td>
+                            <a href="{% url 'index' %}"><b>CYBER SITE</b></a>
+                        </td>
+                        {% endblock %}
+                        {% block create_post %}
+                        <td>
+                            {% if user.is_authenticated %}
+                            <a href="/post/create/">Create a post</a>
+                            {% endif %}
+                        </td>
+                        {% endblock %}
+
+                        {% block user_info %}
+
+                        {% if user.is_authenticated %}
+                        <td>Logged in as {{user.username}}</td>
+                        <td><a href="{% url 'account_settings' %}">Account Settings</a></td>
+                        <td>
+                            <form action="account/logout/" method="post">
+                                {% csrf_token %}
+                                <input type="submit" value="Logout"></input>
+                            </form>
+                        </td>
+                        
+                        {% else %}
+                        <td>
+                            <p>Not logged in</p>
+                        </td>
+                        <td><a href="/account/login/">Login</a> Or <a href="/account/create/">Create an account</a></td>
+                        {% endif %}
+
+                        {% endblock %}
+                    </tr>
+                </tbody>
+            </table>
+        </nav>
+    </div>
+    <div>
+        {% block content %}{% endblock %}
+    </div>
+</body>
+
+</html>

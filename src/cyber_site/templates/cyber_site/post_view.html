@@ -1,6 +1,10 @@
-<div>
-    <a href="{% url 'index' %}">Back</a>
-</div>
+{% extends "cyber_site/base_template.html" %}
+{% block content %}
 <div>
     {% include "cyber_site/post_subtemplate.html" %}
 </div>
+<div>
+    <a href="{% url 'index' %}">Back</a>
+</div>
+</html>
+{% endblock %}

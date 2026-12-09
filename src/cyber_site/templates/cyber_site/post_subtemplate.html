@@ -8,7 +8,7 @@
             </tr>
             <tr>
                 <td>From:</td>
-                <td>{{post.poster.user.username}}</td>
+                <td><a href="{% url 'profile_view' post.poster.user.username %}">{{post.poster.user.username}}</a></td>
             </tr>
             <tr>
                 <td>At:</td>

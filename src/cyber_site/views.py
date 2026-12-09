@@ -4,6 +4,8 @@ from django.contrib.auth import authenticate, login
 from django.shortcuts import redirect, render
 from django.http import Http404, HttpResponse
 from cyber_site.models import Post
+from django.contrib.auth.models import User
+
 
 def index(request):
     posts = Post.objects.all()
@@ -15,8 +17,16 @@ def test_page(request):
 def signup_page(request):
     return render(request, "cyber_site/signup.html");
 
-def profile_page(request):
-    return render(request, "cyber_site/profile.html");
+def profile_view(request, account_name):
+    account_to_view = None
+    try:
+        user = User.objects.get(username=account_name)
+        account_to_view = user.account
+    except Exception as e:
+        pass
+    if account_to_view is None:
+        raise Http404
+    return render(request, "cyber_site/profile_view.html", context={ "account" : account_to_view});
 
 @login_required
 def create_post(request):
