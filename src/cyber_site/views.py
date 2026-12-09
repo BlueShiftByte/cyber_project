@@ -4,7 +4,7 @@ from django.shortcuts import redirect, render
 from django.http import Http404
 from cyber_site.models import Account, Post
 from django.contrib.auth.models import User
-from django.db import connection
+from django.core.exceptions import PermissionDenied
 
 def index(request):
     posts = Post.objects.all()
@@ -78,36 +78,43 @@ def post_edit_view(request, post_id):
         pass
     if post_to_edit is None:
         raise Http404
+    # FLAW 1 FIX
+
+    #if request.user.id != post_to_edit.poster.id:
+    #    raise PermissionDenied
+
+    # END FIX
+    # FLAW 1 Broken Access Control (A user can edit any person's posts by simply going to the /edit/ url,
+    # even if they can't directly view the edit button)
     if request.method == "POST":
-        if request.user.id == post_to_edit.poster.id:
-            title = request.POST.get("post_title")
-            content = request.POST.get("post_content")
-            post_to_edit.title = title
-            post_to_edit.content = content
-            post_to_edit.save()
-            return redirect(f"/post/{post_id}")
-        else:
-            pass
-        return redirect("/")
+        title = request.POST.get("post_title")
+        content = request.POST.get("post_content")
+        post_to_edit.title = title
+        post_to_edit.content = content
+        post_to_edit.save()
+        return redirect(f"/post/{post_id}")
+    # END FLAW
     return render(request, "cyber_site/post_edit_view.html", context={ "post" : post_to_edit});
 
 @login_required
 def post_delete_view(request, post_id):
-    print("delete")
-    if request.method == "POST":
-        post_to_delete = None
-        try:
-            post_to_delete = Post.objects.get(id=post_id)
-        except Exception as e:
-            pass
-        if post_to_delete is None:
-            raise Http404
-        if request.user.id == post_to_delete.poster.id:
-            post_to_delete.delete()
-        else:
-            pass
-        return redirect("/")
-    
+    post_to_delete = None
+    try:
+        post_to_delete = Post.objects.get(id=post_id)
+    except Exception as e:
+        pass
+    if post_to_delete is None:
+        raise Http404
+    # FLAW 1 FIX
+
+    #if request.user.id != post_to_delete.poster.id:
+    #    raise PermissionDenied
+
+    # END FIX
+    # FLAW 1 Broken Access Control (A user can edit any person's posts by simply going to the /edit/ url,
+    # even if they can't directly view the edit button)
+    post_to_delete.delete()
+    # END FLAW
     return redirect("/")
 
 @login_required
