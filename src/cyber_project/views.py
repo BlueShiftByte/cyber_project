@@ -70,14 +70,26 @@ def delete_account_view(request):
 @login_required
 def change_password_view(request):
     if request.method == "POST":
-        old_pw = request.POST.get("old_password_input")
+        # FLAW 4: Identification and Authentication Failures (Unverified password change)
         new_pw = request.POST.get("new_password_input")
         new_pw2 = request.POST.get("new_password_input2")
-        if request.user.check_password(old_pw):
-            if new_pw == new_pw2:
-                user = User.objects.get(id=request.user.id)
-                user.set_password(new_pw)
-                user.save()
-                logout(request)
-                return redirect("/account/login/")
+        if new_pw == new_pw2:
+            user = User.objects.get(id=request.user.id)
+            user.set_password(new_pw)
+            user.save()
+            logout(request)
+            return redirect("/account/login/") 
+        # END FLAW
+        # FIX
+        #old_pw = request.POST.get("old_password_input")
+        #new_pw = request.POST.get("new_password_input")
+        #new_pw2 = request.POST.get("new_password_input2")
+        #if request.user.check_password(old_pw):
+        #    if new_pw == new_pw2:
+        #        user = User.objects.get(id=request.user.id)
+        #        user.set_password(new_pw)
+        #        user.save()
+        #        logout(request)
+        #        return redirect("/account/login/")
+        # END FIX
     return render(request, template_name="cyber_site/change_password.html")
