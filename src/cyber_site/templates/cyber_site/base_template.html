@@ -2,7 +2,7 @@
 <html>
 
 <head>
-    <title>{% block title %}CYBER SITE {% endblock %}</title>
+    <title>{% block title %}{% endblock %}CYBER SITE</title>
 </head>
 
 <body>
@@ -27,7 +27,7 @@
                         {% block user_info %}
 
                         {% if user.is_authenticated %}
-                        <td>Logged in as {{user.username}}</td>
+                        <td>Logged in as <a href="{% url 'profile_view' user.username %}">{{user.username}}</a> </td>
                         <td><a href="{% url 'account_settings' %}">Account Settings</a></td>
                         <td>
                             <form action="account/logout/" method="post">

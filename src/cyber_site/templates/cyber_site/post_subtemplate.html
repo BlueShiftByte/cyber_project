@@ -16,7 +16,23 @@
             </tr>
             <tr>
                 <td>Likes:</td>
-                <td>{{post.likes}}</td>
+                <td>
+                    {{post.liked_by.count}}
+                </td>
+                <td>
+                    {% if user.is_authenticated and has_liked == True %}
+                    <form action="unlike/" method="post">
+                    {% csrf_token %}
+                        <input type="submit" value="Remove Like"></input>
+                    </form>
+                    {% endif %}
+                    {% if user.is_authenticated and has_liked == False %}
+                    <form action="like/" method="post">
+                    {% csrf_token %}
+                        <input type="submit" value="Like"></input>
+                    </form>
+                    {% endif %}
+                </td>
             </tr>
             <tr>
                 <td colspan="2">

@@ -14,4 +14,4 @@ class Post(models.Model):
     title = models.TextField(default="")
     content = models.TextField(default="")
     created_time = models.DateTimeField(default=datetime.now)
-    likes = models.IntegerField(default=0)
+    liked_by = models.ManyToManyField(Account, related_name="liked_posts")

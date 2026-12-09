@@ -1,4 +1,5 @@
 {% extends "cyber_site/base_template.html" %}
+{% block title %}{{account.user.username}}'s profile - {% endblock %}
 {% block content %}
 {% if user.is_authenticated and user.id == account.user.id%}
 <a href="{% url 'account_settings' %}">Edit account settings</a>
@@ -28,7 +29,15 @@
     <ul>
         {% for post in posts %}
         <li>
-            <a href="{% url 'post_view' post.id %}"><b>{{post.title}}</b></a> at {{post.created_time}}
+            {% include "cyber_site/post_compact_subtemplate.html" %}
+        </li>
+        {% endfor %}
+    </ul>
+    <h4>Posts liked by {{account.user.username}}:</h4>
+    <ul>
+        {% for post in liked_posts %}
+        <li>
+            {% include "cyber_site/post_compact_subtemplate.html" %}
         </li>
         {% endfor %}
     </ul>
