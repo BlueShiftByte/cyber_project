@@ -13,4 +13,4 @@ wheels/
 .local/
 
 # SQLite Database
-.sqlite3
+*.sqlite3
