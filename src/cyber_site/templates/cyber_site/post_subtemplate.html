@@ -23,6 +23,17 @@
                     <p>{{post.content|linebreaks}}</p>
                 </td>
             </tr>
+            <tr>
+                <td>
+                    {% if user.is_authenticated and user.id == post.poster.user.id%}
+                        <a href="edit/">Edit</a>
+                        <form action="delete/" method="post">
+                        {% csrf_token %}
+                            <input type="submit" value="Delete post"></input>
+                        </form>
+                    {% endif %}
+                </td>
+            </tr>
         </tbody>
     </table>
 </div>

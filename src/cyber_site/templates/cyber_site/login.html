@@ -5,7 +5,14 @@
 <h2>Login to the site</h2>
 <form action="" method="post">
     {% csrf_token %}
-    {{ form.as_p }}
+    <div>
+        <label for="username_input">Username:</label>
+        <input type="text" name="username_input" id="username_input" required></input>
+    </div>
+    <div>
+        <label for="password_input">Password</label>
+        <input type="password" name="password_input" id="password_input" required></input>
+    </div>
     <div>
         <input type="submit" name="login_submit" id="login_submit" value="Login"></input>
         <a href="/">Cancel</a>
