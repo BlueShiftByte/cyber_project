@@ -3,7 +3,7 @@
 {% block user_info %}
 {% endblock %}
 {% block content %}
-<h2>Signup</h2>
+<h2>Create an account</h2>
 <form action="" method="post">
     {% csrf_token %}
     <div>
@@ -16,10 +16,10 @@
     </div>
     <div>
         <label for="password_input2">Password (again)</label>
-        <input type="password" name="password_input2" id="password_input" required></input>
+        <input type="password" name="password_input2" id="password_input2" required></input>
     </div>
     <div>
-        <input type="submit" name="login_submit" id="login_submit" value="Create account"></input>
+        <input type="submit" name="create_account_submit" id="create_account_submit" value="Create account"></input>
         <a href="/">Cancel</a>
     </div>
 </form>

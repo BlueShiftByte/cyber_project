@@ -1,16 +1,11 @@
 {% extends "cyber_site/base_template.html" %}
 {% block title %}{{account.user.username}}'s profile - {% endblock %}
 {% block content %}
-{% if user.is_authenticated and user.id == account.user.id%}
-<a href="{% url 'account_settings' %}">Edit account settings</a>
-{% endif %}
+
 <div>
+    <h2>{{account.user.username}}'s profile</h2>
     <table>
         <tbody>
-            <tr>
-                <td>Username:</td>
-                <td>{{account.user.username}}</td>
-            </tr>
             <tr>
                 <td>Account created:</td>
                 <td>{{account.created_time}}</td>
@@ -18,12 +13,15 @@
             <tr>
                 <td>About:</td>
                 <td>
-                    <p>{{account.description}}</p>
+                    <p>{{account.description|linebreaks}}</p>
                 </td>
             </tr>
         </tbody>
     </table>
 </div>
+{% if user.is_authenticated and user.id == account.user.id%}
+<a href="{% url 'account_settings' %}">Edit account settings</a>
+{% endif %}
 <div>
     <h4>Posts by {{account.user.username}}:</h4>
     <ul>
@@ -42,4 +40,5 @@
         {% endfor %}
     </ul>
 </div>
+
 {%endblock%}

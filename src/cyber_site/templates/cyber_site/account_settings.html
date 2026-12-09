@@ -9,11 +9,13 @@
     {% csrf_token %}
     <div>
         <label for="about_me_input">About me:</label>
-        <p>{{user.account.description}}</p>
-        <input type="text" name="about_me_input" id="about_me_input" placeholder="{{user.account.description}}"></input>
+        <br/>
+        <textarea type="text" name="about_me_input" id="about_me_input" placeholder="Write about yourself" cols="40" rows="10">{{user.account.description}}</textarea>
     </div>
     <div>
         <input type="submit" name="about_me_submit" id="about_me_submit" value="Edit"></input>
     </div>
 </form>
+<a href="{% url 'change_password' %}">Change password</a>
+<a href="{% url 'delete_account' %}">Delete account</a>
 {% endblock %}

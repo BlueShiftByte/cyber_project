@@ -21,13 +21,13 @@
                 </td>
                 <td>
                     {% if user.is_authenticated and has_liked == True %}
-                    <form action="unlike/" method="post">
+                    <form action="{% url 'post_unlike_view' post.id %}" method="post">
                     {% csrf_token %}
                         <input type="submit" value="Remove Like"></input>
                     </form>
                     {% endif %}
                     {% if user.is_authenticated and has_liked == False %}
-                    <form action="like/" method="post">
+                    <form action="{% url 'post_like_view' post.id %}" method="post">
                     {% csrf_token %}
                         <input type="submit" value="Like"></input>
                     </form>

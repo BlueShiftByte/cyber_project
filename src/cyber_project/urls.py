@@ -26,4 +26,6 @@ urlpatterns = [
 	path('account/logout/', LogoutView.as_view(next_page='/')),
     path('account/create/', views.create_account_view, name="create_account"),
     path('account/settings/', views.account_settings_view, name="account_settings"),
+    path('account/delete/', views.delete_account_view, name="delete_account"),
+    path('account/change_password/', views.change_password_view, name="change_password"),
 ]

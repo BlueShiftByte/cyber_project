@@ -1,0 +1,15 @@
+{% extends "cyber_site/base_template.html" %}
+{% block title %}DELETE ACCOUNT - {% endblock %}
+{% block user_info %}
+{% endblock %}
+{% block content %}
+<h2>Delete account?</h2>
+<p>Are you sure you want to delete your accont? This action cannot be undone!</p>
+<form action="" method="post">
+    {% csrf_token %}
+    <div>
+        <input type="submit" name="delete_account_submit" id="delete_account_submit" value="Delete account"></input>
+        <a href="{% url 'account_settings' %}">Cancel</a>
+    </div>
+</form>
+{% endblock %}
