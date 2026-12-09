@@ -1,13 +1,46 @@
-<h2>Main</h2> 
+<h2>Main</h2>
 
 {% if user.is_authenticated %}
-Username: {{user.username}}
-About: {{user.account.user_description}}
-<form action="account/logout/" method="post">
-    {% csrf_token %}
-    <input type="submit" value="Logout"></input>
-</form> 
+<div>Username: {{user.username}}</div>
+<div>About: {{user.account.description}}</div>
+<div>
+    <form action="account/logout/" method="post">
+        {% csrf_token %}
+        <input type="submit" value="Logout"></input>
+    </form>
+</div>
+<div><a href="/post/create/">Create a post</a></div>
 {% else %}
-Not logged in
-<a href="/account/login/">Login</a>
+<div>Not logged in</div>
+<div><a href="/account/login/">Login</a></div>
 {% endif %}
+
+<div>
+    <h3>Posts:</h3>
+    <ul>
+        {% for post in posts %}
+        <li>
+            <table>
+                <tbody>
+                    <tr>
+                        <td>{{post.title}}</td>
+                    </tr>
+                    <tr>
+                        <td>From:</td>
+                        <td>{{post.poster.user.username}}</td>
+                    </tr>
+                    <tr>
+                        <td>At:</td>
+                        <td>{{post.created_time}}</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">
+                            <p>{{post.content|linebreaks}}</p>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </li>
+        {% endfor %}
+    </ul>
+</div>

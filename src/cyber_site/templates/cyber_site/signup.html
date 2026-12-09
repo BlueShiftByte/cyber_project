@@ -2,15 +2,15 @@
 <form action="" method="post">
     {% csrf_token %}
     <div>
-        <label>Username:</label>
+        <label for="username_input">Username:</label>
         <input type="text" name="username_input" id="username_input" required></input>
     </div>
     <div>
-        <label>Password</label>
+        <label for="password_input">Password</label>
         <input type="password" name="password_input" id="password_input" required></input>
     </div>
     <div>
-        <label>Password (again)</label>
+        <label for="password_input2">Password (again)</label>
         <input type="password" name="password_input2" id="password_input" required></input>
     </div>
     <div>

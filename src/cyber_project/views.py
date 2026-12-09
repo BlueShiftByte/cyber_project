@@ -1,3 +1,5 @@
+from datetime import datetime, timezone
+
 from django.contrib.auth import authenticate, login
 from django.shortcuts import redirect, render
 from django.http import HttpResponse
@@ -18,7 +20,7 @@ def create_account_view(request):
         except User.DoesNotExist:
             if (pw1 == pw2):
                 user = User.objects.create_user(username=un1, password=pw1)
-                user_account = Account.objects.create(user=user, user_description="Hello world!")
+                user_account = Account.objects.create(user=user, description="Hello world!", created_time=datetime.now(timezone.utc))
                 print(f"User {un1} successfully created")
                 return redirect("/")
     return render(request, template_name="cyber_site/signup.html")
