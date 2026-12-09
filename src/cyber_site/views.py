@@ -6,6 +6,12 @@ from cyber_site.models import Account, Post
 from django.contrib.auth.models import User
 from django.core.exceptions import PermissionDenied
 
+#FLAW 5 FIX
+#import logging
+
+#logger = logging.getLogger(__name__)
+#ENDFIX
+
 def index(request):
     posts = Post.objects.all()
     return render(request, "cyber_site/main.html", context={"posts" : posts});
@@ -34,7 +40,9 @@ def profile_view(request, account_name):
         account_to_view = Account.objects.get(id=user[0].id)
         account_posts = Post.objects.filter(poster=account_to_view)
         liked_posts = account_to_view.liked_posts.all()
-    except Exception as e:
+    except:
+        #FLAW 5 FIX
+        #logger.exception("Error with user %s trying to view post", request.user)
         pass
     if account_to_view is None:
         raise Http404
@@ -50,7 +58,9 @@ def create_post(request):
             post.liked_by.add(request.user.account)
             post.save()
             return redirect(f"/post/{post.id}")
-        except Exception as e:
+        except:
+            #FLAW 5 FIX
+            #logger.exception("Error with user %s trying to create post", request.user)
             pass
     return render(request, "cyber_site/create_post.html");
 
@@ -59,7 +69,9 @@ def post_view(request, post_id):
     has_liked = False
     try:
         post_to_view = Post.objects.get(id=post_id)
-    except Exception as e:
+    except:
+        #FLAW 5 FIX
+        #logger.exception("User %s tried to view a non-existent post", request.user)
         pass
     if post_to_view is None:
         raise Http404
@@ -73,7 +85,9 @@ def post_edit_view(request, post_id):
     post_to_edit = None
     try:
         post_to_edit = Post.objects.get(id=post_id)
-    except Exception as e:
+    except:
+        #FLAW 5 FIX
+        #logger.exception("User %s tried to edit a non-existent post", request.user)
         pass
     if post_to_edit is None:
         raise Http404
@@ -100,7 +114,9 @@ def post_delete_view(request, post_id):
     post_to_delete = None
     try:
         post_to_delete = Post.objects.get(id=post_id)
-    except Exception as e:
+    except:
+        #FLAW 5 FIX
+        #logger.exception("User %s tried to delete post %s but an error occured", request.user, post_id)
         pass
     if post_to_delete is None:
         raise Http404
@@ -121,7 +137,9 @@ def post_like_view(request, post_id):
     post_to_like = None
     try:
         post_to_like = Post.objects.get(id=post_id)
-    except Exception as e:
+    except:
+        #FLAW 5 FIX
+        #logger.exception("User %s tried to like a non-existent post", request.user)
         pass
     if post_to_like is None:
         raise Http404
@@ -135,7 +153,9 @@ def post_unlike_view(request, post_id):
     post_to_like = None
     try:
         post_to_like = Post.objects.get(id=post_id)
-    except Exception as e:
+    except:
+        #FLAW 5 FIX
+        #logger.exception("User %s tried to unlike a non-existent post", request.user)
         pass
     if post_to_like is None:
         raise Http404

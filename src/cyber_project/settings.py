@@ -27,6 +27,32 @@ DEBUG = True
 
 ALLOWED_HOSTS = []
 
+# FLAW 5 FIX
+#LOGGING = {
+#    "version": 1,
+#    "disable_existing_loggers": False,
+#    "formatters": {
+#        "verbose": {
+#            "format": "{levelname} {asctime} {module} {process:d} {thread:d} {message}",
+#            "style": "{",
+#        },
+#        "simple": {
+#            "format": "{levelname} {asctime} {message}",
+#            "style": "{",
+#        },
+#    },
+#    "handlers": {
+#        "console": {
+#            "class": "logging.StreamHandler",
+#        },
+#    },
+#    "root": {
+#        "handlers": ["console"],
+#        "level": "DEBUG",
+#    },
+#}
+# ENDFIX
+
 
 # Application definition
 

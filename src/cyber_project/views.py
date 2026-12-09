@@ -6,6 +6,12 @@ from django.shortcuts import redirect, render
 from django.contrib.auth.models import User
 from cyber_site.models import Account
 
+#FLAW 5 FIX
+#import logging
+
+#logger = logging.getLogger(__name__)
+#ENDFIX
+
 def create_account_view(request):
     if request.method == "POST":
         un = request.POST.get("username_input")
@@ -18,9 +24,17 @@ def create_account_view(request):
                 user = User.objects.create_user(username=un, password=pw1)
                 user_account = Account.objects.create(user=user, description="Hello world!", created_time=datetime.now(timezone.utc))
                 u = authenticate(request, username=un, password=pw1)
+                #FLAW 5 FIX
+                #logger.info("A new user %s has been created", un)
                 if u is not None:
                     login(request, u)
                 return redirect("/")
+        else:
+            #FLAW 5 FIX
+            #logger.exception("Something went wrong when trying to create account of name %s", un)
+            pass
+        #FLAW 5 FIX
+        #logger.info("A new user %s tried to be created, but the user already exists", un)
     return render(request, template_name="cyber_site/signup.html")
 
 def login_view(request):
@@ -31,6 +45,10 @@ def login_view(request):
         if u is not None:
             login(request, u)
             return redirect("/")
+        else:
+            #FLAW 5 FIX
+            #logger.warning("Unsuccesful login into user %s", un)
+            pass
     return render(request, template_name="cyber_site/login.html")
 
 @login_required
@@ -43,6 +61,8 @@ def account_settings_view(request):
                 account = u.account
                 account.description = about_edit
                 account.save()
+                #FLAW 5 FIX
+                #logger.info("User %s edited their about me", u.username)
     return render(request, template_name="cyber_site/account_settings.html")
 
 @login_required
@@ -53,12 +73,21 @@ def delete_account_view(request):
         try:
             u = User.objects.get(id=request.user.id)
             account_to_view = u.account
+        except User.DoesNotExist:
+            #FLAW 5 FIX
+            #logger.exception("Something went wrong when trying to delete an account, user of id %s does not exist", request.user.id)
+            pass
         except:
+            #FLAW 5 FIX
+            #logger.exception("Something went wrong when trying to delete the account of id %s", request.user.id)
             pass
         if account_to_view is not None and u is not None:
+            name = u.username
             logout(request)
             account_to_view.delete()
             u.delete()
+            #FLAW 5 FIX
+            #logger.info("User of name %s has been deleted", name)
         else:
             return redirect("/")
     return render(request, template_name="cyber_site/delete_account.html")
@@ -74,9 +103,11 @@ def change_password_view(request):
             user.set_password(new_pw)
             user.save()
             logout(request)
+            #FLAW 5 FIX
+            #logger.info("User of name %s has changed their password", user.username)
             return redirect("/account/login/") 
         # END FLAW
-        # FIX
+        # FIX FLAW 4
         #old_pw = request.POST.get("old_password_input")
         #new_pw = request.POST.get("new_password_input")
         #new_pw2 = request.POST.get("new_password_input2")
@@ -86,6 +117,9 @@ def change_password_view(request):
         #        user.set_password(new_pw)
         #        user.save()
         #        logout(request)
+        # FLAW 5 FIX
+        #        logger.info("User of name %s has changed their password", user.username)
+        # END FIX 5
         #        return redirect("/account/login/")
         # END FIX
     return render(request, template_name="cyber_site/change_password.html")
