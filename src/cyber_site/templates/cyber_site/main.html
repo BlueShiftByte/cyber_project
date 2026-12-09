@@ -12,7 +12,7 @@
 <div><a href="/post/create/">Create a post</a></div>
 {% else %}
 <div>Not logged in</div>
-<div><a href="/account/login/">Login</a></div>
+<div><a href="/account/login/">Login</a> <a href="/account/create/">Or create an account</a></div>
 {% endif %}
 
 <div>
@@ -20,26 +20,7 @@
     <ul>
         {% for post in posts %}
         <li>
-            <table>
-                <tbody>
-                    <tr>
-                        <td>{{post.title}}</td>
-                    </tr>
-                    <tr>
-                        <td>From:</td>
-                        <td>{{post.poster.user.username}}</td>
-                    </tr>
-                    <tr>
-                        <td>At:</td>
-                        <td>{{post.created_time}}</td>
-                    </tr>
-                    <tr>
-                        <td colspan="2">
-                            <p>{{post.content|linebreaks}}</p>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+            {% include "cyber_site/post_subtemplate.html" %}
         </li>
         {% endfor %}
     </ul>

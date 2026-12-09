@@ -1,0 +1,28 @@
+<div>
+    <table>
+        <tbody>
+            <tr>
+                <td colspan="2">
+                    <a href="{% url 'post_view' post.id %}"><b>{{post.title}}</b></a>
+                </td>
+            </tr>
+            <tr>
+                <td>From:</td>
+                <td>{{post.poster.user.username}}</td>
+            </tr>
+            <tr>
+                <td>At:</td>
+                <td>{{post.created_time}}</td>
+            </tr>
+            <tr>
+                <td>Likes:</td>
+                <td>{{post.likes}}</td>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <p>{{post.content|linebreaks}}</p>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

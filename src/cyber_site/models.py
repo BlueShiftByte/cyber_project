@@ -1,5 +1,5 @@
 from datetime import datetime
-
+import uuid
 from django.contrib.auth.models import User
 from django.db import models
 
@@ -9,6 +9,7 @@ class Account(models.Model):
     created_time = models.DateTimeField(default=datetime.now)
 
 class Post(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     poster = models.ForeignKey(Account, on_delete=models.CASCADE)
     title = models.TextField(default="")
     content = models.TextField(default="")

@@ -1,8 +1,8 @@
 from datetime import datetime, timezone
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import authenticate, login
-from django.shortcuts import render
-from django.http import HttpResponse
+from django.shortcuts import redirect, render
+from django.http import Http404, HttpResponse
 from cyber_site.models import Post
 
 def index(request):
@@ -26,6 +26,17 @@ def create_post(request):
         try:
             post = Post.objects.create(title=title, content=content, poster=request.user.account, likes=0, created_time=datetime.now(timezone.utc))
             print(f"Created post '{title}'")
+            return redirect(f"/post/{post.id}")
         except Exception as e:
             pass
     return render(request, "cyber_site/create_post.html");
+
+def post_view(request, post_id):
+    post_to_view = None
+    try:
+        post_to_view = Post.objects.get(id=post_id)
+    except Exception as e:
+        pass
+    if post_to_view is None:
+        raise Http404
+    return render(request, "cyber_site/post_view.html", context={ "post" : post_to_view});
