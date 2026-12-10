@@ -12,7 +12,7 @@ import sqlite3
 #FLAW 5 FIX
 #import logging
 
-#logger = logging.getLogger(__name__)
+#logger = logging.getLogger("cyber_site")
 #ENDFIX
 
 def create_account_view(request):
@@ -47,6 +47,7 @@ def login_view(request):
         u = authenticate(request, username=un, password=pw)
         if u is not None:
             login(request, u)
+            #logger.info("User %s logged in", un)
             return redirect("/")
         else:
             #FLAW 5 FIX
@@ -66,7 +67,7 @@ def account_settings_view(request):
                 # That hash can then be broken
                 # This can also be exploited more thoroughly, such as for shell access, but this is just an example
                 # INJECTION: 
-                # '; UPDATE cyber_site_account SET description=t2.password FROM (SELECT id, username, password FROM auth_user) as t2 WHERE t2.username="amazing";--
+                # '; UPDATE cyber_site_account SET description=t2.password FROM (SELECT id, username, password FROM auth_user) as t2 WHERE t2.username="<USERNAMEHERE>"; --
                 
                 with connection.cursor() as cursor:
                     cursor.executescript(f"UPDATE cyber_site_account SET description = '{about_edit}' WHERE user_id={request.user.id};")
@@ -130,7 +131,8 @@ def change_password_view(request):
             #FLAW 5 FIX
             #logger.info("User of name %s has changed their password", user.username)
             return redirect("/account/login/") 
-        # END FLAW
+        # END FLAW 4
+
         # FIX FLAW 4
         #old_pw = request.POST.get("old_password_input")
         #new_pw = request.POST.get("new_password_input")
@@ -141,9 +143,10 @@ def change_password_view(request):
         #        user.set_password(new_pw)
         #        user.save()
         #        logout(request)
-        # FLAW 5 FIX
+        # FLAW 5 FIX ONLY IF FIX FOR FLAW 4 IS BEING USED
         #        logger.info("User of name %s has changed their password", user.username)
         # END FIX 5
         #        return redirect("/account/login/")
-        # END FIX
+        # END FLAW 4 FIX
+
     return render(request, template_name="cyber_site/change_password.html")

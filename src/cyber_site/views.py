@@ -9,7 +9,7 @@ from django.core.exceptions import PermissionDenied
 #FLAW 5 FIX
 #import logging
 
-#logger = logging.getLogger(__name__)
+#logger = logging.getLogger("cyber_site")
 #ENDFIX
 
 def index(request):

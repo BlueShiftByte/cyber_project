@@ -44,11 +44,14 @@ ALLOWED_HOSTS = []
 #    "handlers": {
 #        "console": {
 #            "class": "logging.StreamHandler",
+#            "formatter": "simple"
 #        },
 #    },
-#    "root": {
-#        "handlers": ["console"],
-#        "level": "DEBUG",
+#    "loggers": {
+#        "cyber_site": {
+#            "handlers": ["console"],
+#            "level": "INFO",
+#        },
 #    },
 #}
 # ENDFIX
