@@ -30,7 +30,7 @@ def create_account_view(request):
                 #FLAW 5 FIX
                 #logger.info("A new user %s has been created", un)
                 if user is not None and user_account is not None:
-                    login(request, u)
+                    login(request, user)
                 return redirect("/")
         else:
             #FLAW 5 FIX
