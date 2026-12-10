@@ -21,7 +21,7 @@ from . import views
 
 urlpatterns = [
     path("", include("cyber_site.urls")),
-    path('admin/', admin.site.urls),
+    #path('admin/', admin.site.urls),
     path('account/login/', views.login_view, name="login"),
 	path('account/logout/', LogoutView.as_view(next_page='/')),
     path('account/create/', views.create_account_view, name="create_account"),

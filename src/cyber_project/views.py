@@ -2,9 +2,12 @@ from datetime import datetime, timezone
 import string
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import authenticate, login, logout
+from django.db import connection
 from django.shortcuts import redirect, render
 from django.contrib.auth.models import User
 from cyber_site.models import Account
+import sqlite3
+
 
 #FLAW 5 FIX
 #import logging
@@ -58,11 +61,32 @@ def account_settings_view(request):
         about_edit = request.POST.get("about_me_input")
         if about_edit is not None and u is not None:
             if str(about_edit).strip() is not string.whitespace:
-                account = u.account
-                account.description = about_edit
-                account.save()
+                # FLAW 3 Injection
+                # A user can edit their about me field with an sql injection and set everyones' description to specific users' password hash
+                # That hash can then be broken
+                # This can also be exploited more thoroughly, such as for shell access, but this is just an example
+                # INJECTION: 
+                # '; UPDATE cyber_site_account SET description=t2.password FROM (SELECT id, username, password FROM auth_user) as t2 WHERE t2.username="amazing";--
+                
+                with connection.cursor() as cursor:
+                    cursor.executescript(f"UPDATE cyber_site_account SET description = '{about_edit}' WHERE user_id={request.user.id};")
+                # END FLAW 3
+
+                # FIX FLAW 3
+
+                # Instead of the above manual connection,
+                # Use the commented out code below to use django's code to update the fields
+                # Then the injection no longer works
+
+                #account = u.account
+                #account.description = about_edit
+                #account.save()
+
+                # END FLAW 3 FIX
+
                 #FLAW 5 FIX
                 #logger.info("User %s edited their about me", u.username)
+                pass
     return render(request, template_name="cyber_site/account_settings.html")
 
 @login_required

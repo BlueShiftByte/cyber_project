@@ -24,20 +24,8 @@ def profile_view(request, account_name):
     account_posts = []
     liked_posts = []
     try:
-        
-        # FLAW 3: Injection (A user can perform an SQL injection when querying a user's profile)
-        # For example going to /user/498320djeus09fjds0%' UNION SELECT id, password FROM auth_user WHERE is_superuser=1;-- 
-        # prints the hashed password of an admin user in the console if one exists
-        user = User.objects.raw(f"SELECT id, username FROM auth_user WHERE username='{account_name}'")
-        for v in user:
-            print(v)
-        # END FLAW
-        # FIX 
-        # user = User.objects.get(username=account_name)
-        # END FIX
-        # Also comment out the flaw for the full fix
-
-        account_to_view = Account.objects.get(user_id=user[0].id)
+        user = User.objects.get(username=account_name)
+        account_to_view = Account.objects.get(user_id=user.id)
         account_posts = Post.objects.filter(poster=account_to_view)
         liked_posts = account_to_view.liked_posts.all()
     except:
